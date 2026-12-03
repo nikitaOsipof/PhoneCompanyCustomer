@@ -3,7 +3,7 @@
 namespace Telecommunication01
 {
 
-    public enum callType
+    public enum CallType
     {
         Sity,
         Mobile
@@ -13,12 +13,16 @@ namespace Telecommunication01
     {
         public string name;
         public double balance;
-        public callType callTypeCust;
+        public CallType callTypeCust;
         
     }
 
     // Запись: профиль Клиента 
-    public record /*struct*/ CustomerProfile(string Name, callType CallTypeCust, decimal Balance);
+    public record struct CustomerProfile(string Name, CallType CallTypeCust, decimal Balance);
+
+
+
+
 
     internal class Program
     {
@@ -30,10 +34,10 @@ namespace Telecommunication01
             string name = "Иван Петров";
             double balance = 100;
 
-            Customer cust;
+            Customer cust = new();
             cust.name = "Другой Иван Петров";
             cust.balance = 250;
-            cust.callTypeCust = callType.Sity;
+            cust.callTypeCust = CallType.Sity;
 
             // действие клиента
             // char callType = 'Г';
@@ -60,12 +64,25 @@ namespace Telecommunication01
             // вывод результата клиента как объекта
             Console.WriteLine($"Клиент: {cust.name} имеет баланс: {cust.balance}");
 
-            CustomerProfile user = new CustomerProfile("Иванов Иван Иванович", callType.Sity, 550.00m);
+            CustomerProfile user = new CustomerProfile("Иванов Иван Иванович", CallType.Sity, 550.00m);
             
             Console.WriteLine(user);
 
-          //  user.Balance += 10;
+            user.Balance += 10;
             Console.WriteLine(user);
+
+            CallType tariff = CallType.Sity;
+
+            // switch стоит справа от знака равенства!
+            decimal price = tariff switch
+            {
+                CallType.Sity => 5.0m,
+                CallType.Mobile => 1.0m,
+                _ => 0.0m               // Знак '_' — это дефолтный вариант (default)
+            };
+
+            Console.WriteLine($"Цена вашего тарифа: {price} руб.");
+
         }
     }
 }

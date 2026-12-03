@@ -9,9 +9,9 @@ namespace PhoneCompanyCustomer
             Console.OutputEncoding = Encoding.UTF8;
 
             Console.WriteLine("введите новый баланс");
-            int couterMass = 100;
+            decimal couterMass = 100;
 
-            bool isCorrect = int.TryParse(Console.ReadLine(), out int balance);
+            bool isCorrect = decimal.TryParse(Console.ReadLine(), out decimal balance);
 
             if (isCorrect)
             {
