@@ -2,6 +2,7 @@
 
 namespace Telecommunication01
 {
+
     public enum callType
     {
         Sity,
@@ -15,6 +16,10 @@ namespace Telecommunication01
         public callType callTypeCust;
         
     }
+
+    // Запись: профиль Клиента 
+    public record /*struct*/ CustomerProfile(string Name, callType CallTypeCust, decimal Balance);
+
     internal class Program
     {
         static void Main(string[] args)
@@ -31,8 +36,8 @@ namespace Telecommunication01
             cust.callTypeCust = callType.Sity;
 
             // действие клиента
-           // char callType = 'Г';
-           // callType callTypeCust = callType.Sity;
+            // char callType = 'Г';
+            // callType callTypeCust = callType.Sity;
             int minutes = 1;
 
             // изменение баланса в зависимости от типа звонка и длительности разговора
@@ -54,6 +59,13 @@ namespace Telecommunication01
 
             // вывод результата клиента как объекта
             Console.WriteLine($"Клиент: {cust.name} имеет баланс: {cust.balance}");
+
+            CustomerProfile user = new CustomerProfile("Иванов Иван Иванович", callType.Sity, 550.00m);
+            
+            Console.WriteLine(user);
+
+          //  user.Balance += 10;
+            Console.WriteLine(user);
         }
     }
 }

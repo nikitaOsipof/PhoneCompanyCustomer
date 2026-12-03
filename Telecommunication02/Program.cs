@@ -18,21 +18,12 @@ namespace Telecommunication01
 
     public class RecordWork
     {
-        /// <summary>
-        /// Обрабатывется звонки клиента и уменьшается баланс
-        /// </summary>
-        /// <param name="cp">Тип звонка</param>
-        /// <param name="minutes">Тип звонка</param>
-        /// <param name="balance">Тип звонка</param>
         public static double RecordCall(callType cp, int minutes, double balance)
         {
             // if и меняем баланс
             return balance;
         }
-        /// <summary>
-        /// Обрабатывется звонки клиента и уменьшается баланс, но он передается по ссылке
-        /// </summary>
-        /// <param name="callType">Тип звонка</param>
+
         public static void RecordCall(callType cp, int minutes, ref double balance, out string name)
         {
             // if и меняем баланс 

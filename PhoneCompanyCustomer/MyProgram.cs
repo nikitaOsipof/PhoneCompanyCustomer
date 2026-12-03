@@ -23,8 +23,13 @@ namespace PhoneCompanyCustomer
             }
              
             Console.WriteLine("Hello, вот что получилось! " + couterMass);
-            
-            
+
+            // Работа с логическим типом и его преобразованием
+            int f1 = Convert.ToInt32(11 + 2 < 4) * 5 + 12;
+            // Вместо Convert пишем чистые выражения:
+            int f2 = (11 + 2 < 4) ? (1 * 5 + 12) : (0 * 5 + 12);
+
+            Console.WriteLine($"вот что получилось {f1} ! {f2}");
         }
     }
 
