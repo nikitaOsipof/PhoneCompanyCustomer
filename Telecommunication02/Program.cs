@@ -4,7 +4,7 @@ namespace Telecommunication01
 {
     public enum callType
     {
-        Sity,
+        City,
         Mobile
     }
 
@@ -14,6 +14,12 @@ namespace Telecommunication01
         public double balance;
         public callType callTypeCust;
 
+        // возможность себя отобразить строкой
+        public override readonly string ToString() // => $"Клиент: {name} имеет баланс: {balance} и тип звонка: {callTypeCust}";
+        {
+            return $"Клиент: {name} имеет баланс: {balance} и тип звонка: {callTypeCust}";
+        }
+
     }
 
     public class RecordWork
@@ -21,6 +27,13 @@ namespace Telecommunication01
         public static double RecordCall(callType cp, int minutes, double balance)
         {
             // if и меняем баланс
+            double rate = (cp == callType.City) ? 2 : 5;
+            double cost = minutes * rate;
+
+            if (balance >= cost)
+            {
+                balance -= cost;
+            }
             return balance;
         }
 
@@ -28,7 +41,8 @@ namespace Telecommunication01
         {
             // if и меняем баланс 
             //return balance;
-            balance -= minutes * 5;
+            double rate = (cp == callType.City) ? 2 : 5;
+           balance -= minutes * 5;
             name = "polo";
         }
     }
@@ -46,7 +60,7 @@ namespace Telecommunication01
             Customer cust;
             cust.name = "Другой Иван Петров";
             cust.balance = 250;
-            cust.callTypeCust = callType.Sity;
+            cust.callTypeCust = callType.City;
 
             // действие клиента
             // char callType = 'Г';
@@ -75,6 +89,7 @@ namespace Telecommunication01
 
             // вывод результата клиента как объекта
             Console.WriteLine($"Клиент: {cust.name} имеет баланс: {cust.balance}");
+            Console.WriteLine(cust);
         }
     }
 }

@@ -4,7 +4,7 @@ namespace Telecommunication01
 {
     public enum callType
     {
-        Sity,
+        City,
         Mobile
     }
 
@@ -13,11 +13,16 @@ namespace Telecommunication01
         public string name;
         public double balance;
         public callType callTypeCust;
-
+        public override readonly string ToString() => $"Клиент: {name} имеет баланс: {balance} и тип звонка: {callTypeCust}";
     }
 
     public class RecordWork
     {
+        // Статическое поле только для чтения. Память выделяется один раз.
+        // Доступно внутри всех статических методов класса.
+        private static readonly double StandardMinuteRate = 5.0;
+        private static readonly double CityCallRate = 2.0;
+
         /// <summary>
         /// Обрабатывется звонки клиента и уменьшается баланс
         /// </summary>
@@ -27,6 +32,14 @@ namespace Telecommunication01
         public static double RecordCall(callType cp, int minutes, double balance)
         {
             // if и меняем баланс
+            // Использование статического поля вместо "магического числа"
+            double rate = (cp == callType.City) ? CityCallRate : StandardMinuteRate;
+            double cost = minutes * rate;
+
+            if (balance >= cost)
+            {
+                balance -= cost;
+            }
             return balance;
         }
         /// <summary>
@@ -37,7 +50,8 @@ namespace Telecommunication01
         {
             // if и меняем баланс 
             //return balance;
-            balance -= minutes * 5;
+            double rate = (cp == callType.City) ? CityCallRate : StandardMinuteRate;
+            balance -= minutes * StandardMinuteRate;
             name = "polo";
         }
     }
@@ -55,7 +69,7 @@ namespace Telecommunication01
             Customer cust;
             cust.name = "Другой Иван Петров";
             cust.balance = 250;
-            cust.callTypeCust = callType.Sity;
+            cust.callTypeCust = callType.City;
 
             // действие клиента
             // char callType = 'Г';
@@ -84,6 +98,7 @@ namespace Telecommunication01
 
             // вывод результата клиента как объекта
             Console.WriteLine($"Клиент: {cust.name} имеет баланс: {cust.balance}");
+            Console.WriteLine(cust);
         }
     }
 }
