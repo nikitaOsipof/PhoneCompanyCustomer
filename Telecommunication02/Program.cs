@@ -45,6 +45,23 @@ namespace Telecommunication01
            balance -= minutes * 5;
             name = "polo";
         }
+
+        public static void ApplyCallLimit(/*ref*/ int[] minutesHistory, int maxLimit)
+        {
+            // 1. заходим по адресу ссылки и меняем данные внутри 
+            // Эти изменения НАПРЯМУЮ отразятся на оригинальном массиве в методе Main!
+            for (int i = 0; i < minutesHistory.Length; i++)
+            {
+                if (minutesHistory[i] > maxLimit)
+                {
+                    minutesHistory[i] = maxLimit;
+                }
+            }
+
+            // 2. попытались перезаписать саму ссылку новым массивом.
+            // Локальный указатель minutesHistory перепишется, но оригинальный массив в Main останется нетронутым.
+            minutesHistory = new int[] { 1, 2, 3 };
+        }
     }
     
     internal class Program
@@ -90,6 +107,24 @@ namespace Telecommunication01
             // вывод результата клиента как объекта
             Console.WriteLine($"Клиент: {cust.name} имеет баланс: {cust.balance}");
             Console.WriteLine(cust);
+
+            // передача массива как параметра в метод
+            // Исходный архив звонков абонента, выделенный в куче (Heap)
+            int[] userCalls = { 5, 12, 3, 25, 8 };
+
+            Console.WriteLine("Состояние архива ДО вызова метода:");
+            Console.WriteLine(string.Join(", ", userCalls)); // Вывод: 5, 12, 3, 25, 8
+
+            // Передаем массив БЕЗ модификатора ref (по значению)
+            RecordWork.ApplyCallLimit( /*ref*/ userCalls, 10);
+
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("\nСостояние архива ПОСЛЕ вызова метода:");
+            Console.WriteLine(string.Join(", ", userCalls)); // Вывод будет: 5, 10, 3, 10, 8
+            // если передать с ref то вывод будет 1, 2, 3
+
+            Console.ResetColor(); 
+            
         }
     }
 }
