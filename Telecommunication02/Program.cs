@@ -15,10 +15,10 @@ namespace Telecommunication01
         public callType callTypeCust;
 
         // возможность себя отобразить строкой
-        public override readonly string ToString() // => $"Клиент: {name} имеет баланс: {balance} и тип звонка: {callTypeCust}";
-        {
-            return $"Клиент: {name} имеет баланс: {balance} и тип звонка: {callTypeCust}";
-        }
+        public override readonly string ToString()  => $"Клиент: {name} имеет баланс: {balance} и тип звонка: {callTypeCust}";
+        //{
+        //    return $"Клиент: {name} имеет баланс: {balance} и тип звонка: {callTypeCust}";
+        //}
 
     }
 

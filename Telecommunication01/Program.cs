@@ -30,6 +30,7 @@ namespace Telecommunication01
         {
             Console.OutputEncoding = Encoding.UTF8;
 
+          //  int nk;
             // имя и баланс счета
             string name = "Иван Петров";
             double balance = 100;
@@ -45,7 +46,7 @@ namespace Telecommunication01
             int minutes = 1;
 
             // изменение баланса в зависимости от типа звонка и длительности разговора
-            balance -= minutes * 5;
+            NewMethod1(ref balance, minutes, out int nk);
             cust.balance -= minutes * 8;
 
             // вывод результата
@@ -53,9 +54,9 @@ namespace Telecommunication01
 
             // Выполняется пополнение баланса 
             double amountPaid = 10;
-            balance += amountPaid;
+            balance = NewMethod(amountPaid);
             cust.balance += amountPaid;
-            
+
             // вывод результата
             Console.WriteLine($"Клиент: {name} имеет баланс: {balance}");
 
@@ -65,7 +66,7 @@ namespace Telecommunication01
             Console.WriteLine($"Клиент: {cust.name} имеет баланс: {cust.balance}");
 
             CustomerProfile user = new CustomerProfile("Иванов Иван Иванович", CallType.Sity, 550.00m);
-            
+
             Console.WriteLine(user);
 
             user.Balance += 10;
@@ -83,6 +84,18 @@ namespace Telecommunication01
 
             Console.WriteLine($"Цена вашего тарифа: {price} руб.");
 
+        }
+
+        private static void NewMethod1(ref double balance, int minutes, out int nk)
+        {
+            balance -= ++minutes * 5;
+            nk = 101;
+
+        }
+
+        private static double NewMethod(double amountPaid)
+        {
+            return amountPaid * 25;
         }
     }
 }
