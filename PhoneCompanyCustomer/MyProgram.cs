@@ -6,7 +6,7 @@ namespace PhoneCompanyCustomer
     public class GeometricProgress
     {
         public double start;
-        public double mult;
+        private readonly double mult;
 
         public GeometricProgress(double start, double mult)
         {
@@ -17,7 +17,7 @@ namespace PhoneCompanyCustomer
         public double[] GetGeometricSeq(int count)
         {
             double[] result = new double[count];
-            result[0] = start;
+            result[0] = start++;
             for (int i = 1; i < count; i++)
             {
                 result[i] = result[i - 1] * mult;
@@ -49,7 +49,8 @@ namespace PhoneCompanyCustomer
             }
 
             GeometricProgress geometricProgress = new GeometricProgress(2, 3);
-
+         //   geometricProgress.mult = 23;
+           
             double[] arr2 = geometricProgress.GetGeometricSeq(5);
             foreach (var item in arr2)
             {

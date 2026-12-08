@@ -40,6 +40,7 @@ namespace Customer
         static void Main(string[] args)
         {
             Console.OutputEncoding = Encoding.UTF8;
+            
             // имя и баланс счета
             string name = "Иван Петров";
             double balance = 100;
@@ -71,21 +72,17 @@ namespace Customer
             // вывод результата
             Console.WriteLine($"Клиент: {name} имеет баланс: {balance}");
 
-            /*
-             Задание. Добавьте реализацию запроса данных о клиенте и его действиях с клавиатуры
-             * Console.ReadLine()
-             */
+
+            // теперь вместо разрозненного кода можно использовать объекты
 
 
+            Customer Ivan = new Customer("Иван Петров", 500);
+            Customer Elena = new Customer("Елена Иванова");
+            Ivan.RecordCall('Г', 12);
+            Elena.RecordCall('М', 25);
 
-
-            //Customer Ivan = new Customer("Иван Петров", 500);
-            //Customer Elena = new Customer("Елена Иванова");
-            //Ivan.RecordCall('Г', 12);
-            //Elena.RecordCall('М', 25);
-
-            //Console.WriteLine(Ivan);
-            //Console.WriteLine(Elena);
+            Console.WriteLine(Ivan);
+            Console.WriteLine(Elena);
 
         }
     }
