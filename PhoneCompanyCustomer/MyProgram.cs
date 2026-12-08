@@ -1,12 +1,60 @@
-﻿using System.Text;
+﻿using System.Diagnostics;
+using System.Text;
 
 namespace PhoneCompanyCustomer
 {
+    public class GeometricProgress
+    {
+        public double start;
+        public double mult;
+
+        public GeometricProgress(double start, double mult)
+        {
+            this.start = start;
+            this.mult = mult;
+        }
+
+        public double[] GetGeometricSeq(int count)
+        {
+            double[] result = new double[count];
+            result[0] = start;
+            for (int i = 1; i < count; i++)
+            {
+                result[i] = result[i - 1] * mult;
+            }
+            return result;
+        }
+    }
     internal class MyProgram
     {
+        public static double[] GetGeometricSeq(double start, double mult, int count)
+        {
+            double[] result = new double[count];
+            result[0] = start;
+            for (int i = 1; i < count; i++)
+            {
+                result[i] = result[i - 1] * mult;
+            }
+            return result;
+        }
+
         static void Main(string[] args)
         {
             Console.OutputEncoding = Encoding.UTF8;
+
+            double[] arr = GetGeometricSeq(2, 3, 5);
+            foreach (var item in arr)
+            {
+                Console.WriteLine(item);
+            }
+
+            GeometricProgress geometricProgress = new GeometricProgress(2, 3);
+
+            double[] arr2 = geometricProgress.GetGeometricSeq(5);
+            foreach (var item in arr2)
+            {
+                Console.WriteLine(item);
+            }
 
             Console.WriteLine("введите новый баланс");
             decimal couterMass = 100;
@@ -35,7 +83,7 @@ namespace PhoneCompanyCustomer
 
     internal class MyProgramNew
     {
-        static void Main(string[] args)
+        static void Main2(string[] args)
         {
             int couterMass = 12;
             Console.WriteLine("Hello, World!" + couterMass);
