@@ -1,14 +1,14 @@
 using System;
 using System.Text;
 
-abstract class TariffPlan
+interface /*class*/ TariffPlan
 {
-    public abstract decimal CalculateCallCost(string callType, int minutes);
+    public /*abstract*/ decimal CalculateCallCost(string callType, int minutes);
 }
 
 class PerMinutePlan : TariffPlan
 {
-    public override decimal CalculateCallCost(string callType, int minutes)
+    public /*override*/ decimal CalculateCallCost(string callType, int minutes)
     {
         return callType == "городской" ? 5m * minutes : 1m * minutes;
     }
@@ -16,7 +16,7 @@ class PerMinutePlan : TariffPlan
 
 class CheaperAfter10Minutes : TariffPlan
 {
-    public override decimal CalculateCallCost(string callType, int minutes)
+    public /*override*/ decimal CalculateCallCost(string callType, int minutes)
     {
         if (callType != "городской")
             return 1m * minutes;
@@ -31,7 +31,7 @@ class CheaperAfter10Minutes : TariffPlan
 
 class CheaperBefore5Minutes : TariffPlan
 {
-    public override decimal CalculateCallCost(string callType, int minutes)
+    public /*override*/ decimal CalculateCallCost(string callType, int minutes)
     {
         decimal rate = callType == "городской" ? 5m : 1m;
         if (minutes <= 5)
