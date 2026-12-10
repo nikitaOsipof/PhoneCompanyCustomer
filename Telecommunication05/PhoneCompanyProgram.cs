@@ -91,5 +91,8 @@ class Program
         Customer olga = new Customer("Ольга", new CheaperBefore5Minutes());
         olga.RecordPayment(50);
         olga.RecordCall("мобильный", 7);
+
+        olga.Plan = new PerMinutePlan(); // смена тарифа 
+        olga.RecordCall("мобильный", 7);
     }
 }
