@@ -45,7 +45,7 @@ class Customer
 {
     public string Name { get; set; }
     public decimal Balance { get; private set; }
-    public TariffPlan Plan { get; set; }
+    public TariffPlan Plan { get; private set; }
 
     public Customer(string name, TariffPlan plan)
     {
@@ -73,6 +73,14 @@ class Customer
             Console.WriteLine($"{Name} совершил {callType} звонок на {minutes} мин. Стоимость: {cost} руб. Остаток: {Balance} руб.");
         }
     }
+
+    public void ChangeTariffPlan(TariffPlan tp)
+    {
+        if (Balance > 0)
+        {
+            Plan = tp;
+        }
+    }
 }
 
 class Program
@@ -92,7 +100,9 @@ class Program
         olga.RecordPayment(50);
         olga.RecordCall("мобильный", 7);
 
-        olga.Plan = new PerMinutePlan(); // смена тарифа 
+        //  olga.Plan = new PerMinutePlan(); // смена тарифа - нет доступа
+        olga.ChangeTariffPlan(new PerMinutePlan()); // смена тарифа - есть доступ
         olga.RecordCall("мобильный", 7);
+
     }
 }
