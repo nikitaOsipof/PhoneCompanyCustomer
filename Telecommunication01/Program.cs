@@ -1,11 +1,12 @@
-﻿using System.Text;
+﻿using System.Dynamic;
+using System.Text;
 
 namespace Telecommunication01
 {
 
     public enum CallType
     {
-        Sity,
+        Сity,
         Mobile
     }
 
@@ -22,10 +23,19 @@ namespace Telecommunication01
 
 
 
-
-
     internal class Program
     {
+        // Метод примет ЛЮБУЮ коллекцию: массив, список List, или хэш-сет
+        public static decimal CalculateTotalTraffic(IEnumerable<CustomerProfile> sessions)
+        {
+            decimal total = 0;
+            // Цикл foreach работает, так как sessions гарантирует контракт IEnumerable
+            foreach (var session in sessions)
+            {
+                total += session.Balance;
+            }
+            return total;
+        }
         static void Main(string[] args)
         {
             Console.OutputEncoding = Encoding.UTF8;
@@ -38,7 +48,7 @@ namespace Telecommunication01
             Customer cust = new();
             cust.name = "Другой Иван Петров";
             cust.balance = 250;
-            cust.callTypeCust = CallType.Sity;
+            cust.callTypeCust = CallType.Сity;
 
             // действие клиента
             // char callType = 'Г';
@@ -65,19 +75,28 @@ namespace Telecommunication01
             // вывод результата клиента как объекта
             Console.WriteLine($"Клиент: {cust.name} имеет баланс: {cust.balance}");
 
-            CustomerProfile user = new CustomerProfile("Иванов Иван Иванович", CallType.Sity, 550.00m);
+            CustomerProfile user = new CustomerProfile("Иванов Иван Иванович", CallType.Сity, 550.00m);
+            CustomerProfile user2 = new CustomerProfile("Петров Петр Иванович", CallType.Mobile, 50.00m);
 
             Console.WriteLine(user);
 
             user.Balance += 10;
             Console.WriteLine(user);
 
-            CallType tariff = CallType.Sity;
+            // работа с универсальными коллекциями
+            CustomerProfile[] users = { user, user2 };
+            decimal res = CalculateTotalTraffic(users);
+            Console.WriteLine($"Суммарный баланс клиентов: {res}");
+            List<CustomerProfile> usersL = new List<CustomerProfile>();
+            usersL.AddRange(user, user2);
+            Console.WriteLine($"И снова Суммарный баланс клиентов: {CalculateTotalTraffic(usersL)}");
 
+            // работа с переключателем
+            CallType tariff = CallType.Сity;
             // switch стоит справа от знака равенства!
             decimal price = tariff switch
             {
-                CallType.Sity => 5.0m,
+                CallType.Сity => 5.0m,
                 CallType.Mobile => 1.0m,
                 _ => 0.0m               // Знак '_' — это дефолтный вариант (default)
             };
