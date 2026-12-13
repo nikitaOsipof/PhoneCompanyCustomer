@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Telecommunication05", "Tele
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Telecommunication06", "Telecommunication06\Telecommunication06.csproj", "{84ADFC47-45D5-487E-94FC-03D452111C6F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Telecommunication07", "Telecommunication07\Telecommunication07.csproj", "{2BA7302E-60A1-4C17-A13B-B70E59F88546}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -51,6 +53,10 @@ Global
 		{84ADFC47-45D5-487E-94FC-03D452111C6F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{84ADFC47-45D5-487E-94FC-03D452111C6F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{84ADFC47-45D5-487E-94FC-03D452111C6F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2BA7302E-60A1-4C17-A13B-B70E59F88546}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2BA7302E-60A1-4C17-A13B-B70E59F88546}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2BA7302E-60A1-4C17-A13B-B70E59F88546}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2BA7302E-60A1-4C17-A13B-B70E59F88546}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
