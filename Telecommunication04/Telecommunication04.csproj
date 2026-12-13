@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Customer0.cs" />
     <Compile Remove="Program.cs" />
   </ItemGroup>
 

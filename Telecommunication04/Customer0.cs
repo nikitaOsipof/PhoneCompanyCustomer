@@ -6,6 +6,11 @@ using System.Threading.Tasks;
 
 namespace Customer
 {
+    public enum callType
+    {
+        City,
+        Mobile
+    }
     class Customer
     {
         public string Name { get; set; }
