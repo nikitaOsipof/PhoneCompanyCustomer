@@ -44,9 +44,9 @@ namespace Customer
         public Call CustCall { get; set; }
         public virtual void recordCall(int minutes)
         {
-           // if (minutes > 1000) throw new ArgumentOutOfRangeException("Выход за пределы");
+            if (minutes > 1000) throw new ArgumentOutOfRangeException("Выход за пределы");
            // if (minutes < 0) throw new Exception("сбой");
-            if (minutes < 0) throw new ArgumentException("сбой: минуты <0");
+          //  if (minutes < 0) throw new ArgumentException("сбой: минуты <0");
             CustCall.valueCall(minutes);
         }
         public void SetTypeCall(Call typeCall)
@@ -262,8 +262,8 @@ namespace Customer
             try
             {
                 // Пытаемся совершить звонок
-              //  Petr.RecordCall('Г', 2000);
-               // Petr.RecordCall('Г', -2);
+                //Petr.RecordCall('Г', 2000);
+              //  Petr.RecordCall('Г', -2);
                 Alina.RecordCall('М', 5);
             }
             catch (InsufficientBalanceException ex) 
@@ -271,10 +271,11 @@ namespace Customer
                 // Ловим именно НАШУ специфичную ошибку
                 Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine($"[ОШИБКА БИЛЛИНГА]: {ex.Message}");
+              //  throw new Exception(); имитация сбоя
                 Console.ResetColor();
             }
 
-            catch (ArgumentException ex) // when (Petr.CustCall.CallType != 'Г')
+            catch (ArgumentException ex) when (Petr.CustCall.CallType != 'Г')
             {
                 // Ловим именно НАШУ специфичную ошибку
                 Console.ForegroundColor = ConsoleColor.Red;

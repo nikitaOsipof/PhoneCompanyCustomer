@@ -1,4 +1,5 @@
-﻿using System.Dynamic;
+﻿using System.Collections;
+using System.Dynamic;
 using System.Text;
 
 namespace Telecommunication01
@@ -40,7 +41,7 @@ namespace Telecommunication01
         {
             Console.OutputEncoding = Encoding.UTF8;
 
-          //  int nk;
+            //  int nk;
             // имя и баланс счета
             string name = "Иван Петров";
             double balance = 100;
@@ -87,9 +88,16 @@ namespace Telecommunication01
             CustomerProfile[] users = { user, user2 };
             decimal res = CalculateTotalTraffic(users);
             Console.WriteLine($"Суммарный баланс клиентов: {res}");
+
+            ArrayList arrayList = [12, "56", user]; // упаковка = преобразование значимого типа к ссылке
+
             List<CustomerProfile> usersL = new List<CustomerProfile>();
             usersL.AddRange(user, user2);
+            usersL.Remove(user);
+       
             Console.WriteLine($"И снова Суммарный баланс клиентов: {CalculateTotalTraffic(usersL)}");
+            Console.WriteLine($"{usersL.Count}");
+            Console.WriteLine($"{usersL.Capacity}");
 
             // работа с переключателем
             CallType tariff = CallType.Сity;
