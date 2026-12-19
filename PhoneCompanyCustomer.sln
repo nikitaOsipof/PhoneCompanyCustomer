@@ -25,6 +25,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TelecomDelegate", "TelecomD
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TelecomBillingApp", "TelecomBillingApp\TelecomBillingApp.csproj", "{8D9F126D-88D6-4C01-9D8A-196476AB3F9D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TelecomBillingApp.Tests", "TelecomBillingApp.Tests\TelecomBillingApp.Tests.csproj", "{B1677091-DD07-4A64-AFA9-0D11864B6638}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -75,6 +77,10 @@ Global
 		{8D9F126D-88D6-4C01-9D8A-196476AB3F9D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8D9F126D-88D6-4C01-9D8A-196476AB3F9D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8D9F126D-88D6-4C01-9D8A-196476AB3F9D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B1677091-DD07-4A64-AFA9-0D11864B6638}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B1677091-DD07-4A64-AFA9-0D11864B6638}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B1677091-DD07-4A64-AFA9-0D11864B6638}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B1677091-DD07-4A64-AFA9-0D11864B6638}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
