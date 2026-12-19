@@ -295,7 +295,7 @@ namespace Customer
                 Console.WriteLine($"\nСессия завершена. Финальный баланс {Alina.Name}: {Alina.Balance} руб.");
             }
 
-            /*
+            
             Console.WriteLine("=== СИСТЕМА УПРАВЛЕНИЯ ЗВOНКАМИ АТС ===\n");
 
             Customer user = new Customer("Алексей", 100.00m);
@@ -318,7 +318,7 @@ namespace Customer
 
             // ТРУБКА АВТОМАТИЧЕСКИ ПОВЕШЕНА ЗДЕСЬ
             Console.WriteLine("\n[Программа]: Код идет дальше. Клиент перешел в обычный режим ожидания.");
-        */
+        
         }
     }
     
